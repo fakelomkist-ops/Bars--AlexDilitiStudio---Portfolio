@@ -17,60 +17,45 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Extract and prepare complete portfolio
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Extract uploaded rebuilt portfolio
         run: |
           set -euo pipefail
-          test -f AVS-Portfolio-Final-Business-WhatsApp.zip
+          ARCHIVE="AVS-Portfolio-Rebuilt-FINAL.zip"
+          test -s "$ARCHIVE"
+          mkdir -p extracted
+          unzip -t "$ARCHIVE"
+          unzip -q "$ARCHIVE" -d extracted
+          INDEX="$(find extracted -type f -name index.html | grep '/Alex-Visibility-Studio/index.html$' | head -n1)"
+          test -n "$INDEX"
+          ROOT="${INDEX%/index.html}"
+          test -s "$ROOT/assets/avs-orb/index.html"
+          test -s "$ROOT/assets/js/app.js"
+          test -s "$ROOT/assets/css/style.css"
+          test -s "$ROOT/projects-original/bars/index.html"
+          test -s "$ROOT/projects-original/ton/index.html"
+          test -s "$ROOT/projects-original/kingstores/index.html"
+          test -s "$ROOT/projects-original/malus/index.html"
           mkdir -p site
-          unzip -q AVS-Portfolio-Final-Business-WhatsApp.zip -d site
-          ROOT="site/Alex-Visibility-Studio"
-          test -f "$ROOT/index.html"
-          test -f "$ROOT/assets/js/app.js"
+          cp -a "$ROOT/." site/
           python3 - <<'PY'
           from pathlib import Path
           import re
-          root = Path("site/Alex-Visibility-Studio")
-          js = root / "assets/js/app.js"
-          s = js.read_text(encoding="utf-8")
-          url = "https://wa.me/message/6L4G2VVRPZTAA1"
-          lines = s.splitlines()
-          found_copy = found_form = False
-          for i, line in enumerate(lines):
-              if "$('#copyWhatsapp').addEventListener" in line:
-                  lines[i] = "$('#copyWhatsapp').addEventListener('click',()=>window.open('" + url + "','_blank','noopener,noreferrer'));"
-                  found_copy = True
-              if "$('#briefForm').addEventListener" in line:
-                  line = re.sub(r"whatsapp\s*:\s*(['\"])[^'\"]*\1", "whatsapp:'" + url + "'", line, count=1)
-                  line = re.sub(r"if\(channel==='whatsapp'\)window\.open\([^;]*\);", "", line)
-                  if "window.open(urls[channel]" not in line or "whatsapp:'" + url + "'" not in line:
-                      raise SystemExit("Could not wire WhatsApp Business into brief form")
-                  lines[i] = line
-                  found_form = True
-          if not found_copy or not found_form:
-              raise SystemExit("Required WhatsApp or brief form handler missing")
-          s = "\n".join(lines) + "\n"
-          if "380666139757" in s:
-              raise SystemExit("Unexpected personal phone number in contact script")
-          js.write_text(s, encoding="utf-8")
-          index = root / "index.html"
-          html = index.read_text(encoding="utf-8")
-          html = html.replace("WHATSAPP / COPY CONTACT", "WHATSAPP BUSINESS")
-          html = html.replace("@AlexVisibillityStudio", "Открыть чат")
-          html = html.replace("WhatsApp указан как username. Скопируй его и найди контакт в приложении.", "Нажми, чтобы сразу открыть чат с WhatsApp Business.")
-          index.write_text(html, encoding="utf-8")
-          for rel in ["projects/detail-flow/index.html", "projects/latun/index.html", "projects/bos-cleaning/index.html", "projects/terma/index.html", "assets/css/style.css"]:
-              if not (root / rel).exists():
-                  raise SystemExit("Missing required portfolio file: " + rel)
-          print("Prepared full portfolio with direct WhatsApp Business chat.")
+          root=Path("site")
+          url="https://wa.me/message/6L4G2VVRPZTAA1"
+          js=root/"assets/js/app.js"
+          s=js.read_text(encoding="utf-8")
+          s=re.sub(r"whatsapp\s*:\s*(['\"])[^'\"]*\1", "whatsapp:'"+url+"'", s)
+          s=re.sub(r"\$\('#copyWhatsapp'\)\.addEventListener\('click',[^;]*\);", "$('#copyWhatsapp').addEventListener('click',()=>window.open('"+url+"','_blank','noopener,noreferrer'));", s)
+          if url not in s: raise SystemExit("WhatsApp Business URL not wired")
+          if "380666139757" in s: raise SystemExit("Unexpected phone number in script")
+          js.write_text(s,encoding="utf-8")
           PY
-      - name: Upload complete website
-        uses: actions/upload-pages-artifact@v3
+          echo "Published original AVS orb and restored project demos."
+      - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/Alex-Visibility-Studio
+          path: site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
