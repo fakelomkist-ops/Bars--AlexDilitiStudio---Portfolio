@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" role="img" aria-label="Goon Boat">
+  <rect x="0" y="0" width="240" height="48" fill="none"/>
+  <path d="M14 31 L34 31 L30 38 L18 38 Z" fill="#0f3552"/>
+  <path d="M24 8 L24 29 L10 29 Z" fill="#1f7a8c"/>
+  <path d="M27 13 L27 29 L39 29 Z" fill="#2bb3b3"/>
+  <text x="50" y="31" font-family="Verdana, Geneva, sans-serif" font-size="21" font-weight="700" letter-spacing="0.5" fill="#0f3552">Goon</text>
+  <text x="118" y="31" font-family="Verdana, Geneva, sans-serif" font-size="21" font-weight="400" letter-spacing="0.5" fill="#1f7a8c">Boat</text>
+</svg>
