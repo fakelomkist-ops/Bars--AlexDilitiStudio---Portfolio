@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Алексей — веб-разработка и цифровые решения. Сайты, интернет-магазины, веб-приложения и Telegram-решения.">
+  <title>Alex Visibility Studio — Алексей</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/images/alexey-portrait.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="preloader" id="preloader"><div class="preloader-mark">AVS</div><div class="preloader-line"><i></i></div><button id="skipIntro" type="button">Пропустить</button></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Alex Visibility Studio, наверх"><span class="brand-mark">AVS</span><span class="brand-name">ALEX VISIBILITY<br><small>STUDIO</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#work" data-i18n="navWork">Проекты</a><a href="#about" data-i18n="navAbout">Обо мне</a><a href="#services" data-i18n="navServices">Услуги</a><a href="#process" data-i18n="navProcess">Процесс</a><a href="#contact" data-i18n="navContact">Контакты</a>
+    </nav>
+    <div class="header-actions"><div class="lang-switch" role="group" aria-label="Language"><button data-lang="ru" class="active">RU</button><button data-lang="ua">UA</button><button data-lang="en">EN</button></div><a class="header-cta" href="#contact" data-i18n="headerCta">Обсудить проект <span>↗</span></a></div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="hero">
+      <div class="hero-photo-bg" aria-hidden="true"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">DIGITAL DESIGN & DEVELOPMENT</span></div>
+        <h1><span class="hero-name" data-i18n="heroName">Алексей.</span><span class="hero-subtitle" data-i18n="heroSubtitle">Веб-разработка<br>и цифровые решения.</span></h1>
+        <p class="hero-lead" data-i18n="heroLead">Показываю результат, а не обещания.</p>
+        <div class="hero-actions"><a class="button button-light" href="#work"><span data-i18n="heroWork">Смотреть проекты</span><b>↘</b></a><a class="text-link" href="#contact"><span data-i18n="heroContact">Связаться со мной</span><span>↗</span></a></div>
+        <div class="hero-meta"><span data-i18n="heroMeta1">Сайты · веб-продукты · Telegram</span><span class="meta-line"></span><span>RU / UA / EN</span></div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="metal-sphere"><div class="sphere-grid"></div><span>AVS</span></div>
+        <div class="portrait-frame"><img src="assets/images/alexey-portrait.jpg" alt="Алексей — портрет" fetchpriority="high"><div class="portrait-caption"><span>01 / CREATOR</span><span>ALEX VISIBILITY STUDIO</span></div></div>
+        <div class="hero-side-note">DESIGN<br>×<br>ENGINEERING</div>
+      </div>
+      <a class="scroll-cue" href="#work"><span data-i18n="scroll">Листай вниз</span><i></i></a>
+      <div class="hero-index">01 <span>—</span> 05</div>
+    </section>
+
+    <section class="work-section section-shell section-pad" id="work">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span>01 /</span> <span data-i18n="workKicker">SELECTED WORK</span></div><h2 data-i18n="workTitle">Избранные<br><em>проекты.</em></h2></div><p data-i18n="workIntro">Выбранные работы и отдельные демонстрации. Каждый проект открывается на собственной странице.</p></div>
+      <div class="project-grid" id="projectGrid">
+        <article class="project-card project-wide reveal" data-project="detail-flow">
+          <div class="project-media"><img src="assets/images/detail-flow.webp" alt="Автомобиль в студии детейлинга" loading="lazy"><span class="project-number">01</span><span class="media-corner">DETAIL FLOW / ODESA</span><button class="quick-open" data-action="demo" aria-label="Открыть демо DETAIL FLOW">↗</button></div>
+          <div class="project-info"><div><div class="project-type" data-i18n="typeAuto">Сервис · Детейлинг</div><h3>DETAIL FLOW</h3><p data-i18n="descAuto">Демонстрационный сайт детейлинг-ателье с каталогом услуг и многошаговой записью.</p></div><div class="project-links"><button data-action="case" data-i18n="caseBtn">Кейс <span>↗</span></button><button data-action="demo" data-i18n="demoBtn">Демо <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card reveal" data-project="latun">
+          <div class="project-media"><img src="assets/images/latun.jpg" alt="Интерьер барбершопа и мастер за работой" loading="lazy"><span class="project-number">02</span><span class="media-corner">LATUN / BARBERSHOP</span><button class="quick-open" data-action="demo" aria-label="Открыть демо Латунь">↗</button></div>
+          <div class="project-info"><div><div class="project-type" data-i18n="typeBarber">Сервис · Барбершоп</div><h3>ЛАТУНЬ</h3><p data-i18n="descBarber">Атмосферный сайт с услугами, мастерами и интерактивной записью.</p></div><div class="project-links"><button data-action="case" data-i18n="caseBtn">Кейс <span>↗</span></button><button data-action="demo" data-i18n="demoBtn">Демо <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card reveal" data-project="bos-cleaning">
+          <div class="project-media"><img src="assets/images/bos-cleaning.webp" alt="Уборка современного жилого пространства" loading="lazy"><span class="project-number">03</span><span class="media-corner">BOS / CLEANING</span><button class="quick-open" data-action="demo" aria-label="Открыть демо БОС клининг">↗</button></div>
+          <div class="project-info"><div><div class="project-type" data-i18n="typeCleaning">Сервис · Клининг</div><h3>БОС КЛИНИНГ</h3><p data-i18n="descCleaning">Лендинг для частных и коммерческих услуг с отдельным направлением крупных объектов.</p></div><div class="project-links"><button data-action="case" data-i18n="caseBtn">Кейс <span>↗</span></button><button data-action="demo" data-i18n="demoBtn">Демо <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card project-wide reveal" data-project="terma">
+          <div class="project-media project-terma"><img src="assets/images/terma.jpg" alt="Термобутылка TERMA" loading="lazy"><span class="project-number">04</span><span class="media-corner">TERMA / PRODUCT DEMO</span><button class="quick-open" data-action="demo" aria-label="Открыть демо TERMA">↗</button></div>
+          <div class="project-info"><div><div class="project-type" data-i18n="typeStore">E-commerce · Концепт</div><h3>TERMA</h3><p data-i18n="descTerma">Демо-магазин одного продукта: варианты товара, корзина и оформление заказа без реальной оплаты.</p></div><div class="project-links"><button data-action="case" data-i18n="caseBtn">Кейс <span>↗</span></button><button data-action="demo" data-i18n="demoBtn">Демо <span>↗</span></button></div></div>
+        </article>
+      </div>
+<article class="project-card reveal" data-project="bars">
+  <div class="project-media project-media-original"><span class="project-number">05</span><span class="media-corner">ORIGINAL PROJECT / BARS</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeBars">Салон красоты · оригинальный сайт</div><h3>BARS</h3><p data-i18n="descBars">Сайт салона красоты с услугами, мастерами и интерактивным сценарием записи.</p></div><div class="project-links"><a href="projects/bars/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="kingstoreshop">
+  <div class="project-media project-media-original"><span class="project-number">06</span><span class="media-corner">ORIGINAL PROJECT / KINGSTORESHOP</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeKingstoreshop">Интернет-магазин электроники</div><h3>KingStoresShop</h3><p data-i18n="descKingstoreshop">Отдельный магазин электроники с каталогом и карточками товаров.</p></div><div class="project-links"><a href="projects/kingstoresshop/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="malus">
+  <div class="project-media project-media-original"><span class="project-number">07</span><span class="media-corner">ORIGINAL PROJECT / MALUS</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeMalus">Магазин техники Apple</div><h3>MALUS</h3><p data-i18n="descMalus">Отдельный концепт магазина техники Apple.</p></div><div class="project-links"><a href="projects/malus/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="goon-boat">
+  <div class="project-media project-media-original"><span class="project-number">08</span><span class="media-corner">ORIGINAL PROJECT / GOON-BOAT</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeGoonboat">Аренда яхт и чартер</div><h3>GOON BOAT</h3><p data-i18n="descGoonboat">Многостраничный сайт аренды яхт с локальными стилями, скриптами и изображениями.</p></div><div class="project-links"><a href="projects/goon-boat/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="premabrand">
+  <div class="project-media project-media-original"><span class="project-number">09</span><span class="media-corner">ORIGINAL PROJECT / PREMABRAND</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typePremabrand">Йога и wellness</div><h3>PREMABRAND</h3><p data-i18n="descPremabrand">Каталог товаров для йоги и пилатеса.</p></div><div class="project-links"><a href="projects/premabrand/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="floritta">
+  <div class="project-media project-media-original"><span class="project-number">10</span><span class="media-corner">ORIGINAL PROJECT / FLORITTA</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeFloritta">Цветочный магазин</div><h3>FLORITTA</h3><p data-i18n="descFloritta">Интернет-магазин цветов с каталогом и локальными ресурсами.</p></div><div class="project-links"><a href="projects/floritta/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="fitness">
+  <div class="project-media project-media-original"><span class="project-number">11</span><span class="media-corner">ORIGINAL PROJECT / FITNESS</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeFitness">Фитнес-клуб</div><h3>FITNESS</h3><p data-i18n="descFitness">Интерактивный кабинет фитнес-клуба.</p></div><div class="project-links"><a href="projects/fitness/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="real-estate">
+  <div class="project-media project-media-original"><span class="project-number">12</span><span class="media-corner">ORIGINAL PROJECT / REAL-ESTATE</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeRealestate">Дома и таунхаусы</div><h3>НЕДВИЖИМОСТЬ</h3><p data-i18n="descRealestate">Сайт жилого проекта с отдельными страницами вариантов домов.</p></div><div class="project-links"><a href="projects/real-estate/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+<article class="project-card reveal" data-project="bos-cleaning">
+  <div class="project-media project-media-original"><span class="project-number">13</span><span class="media-corner">ORIGINAL PROJECT / BOS-CLEANING</span></div>
+  <div class="project-info"><div><div class="project-type" data-i18n="typeBoscleaning">Клининговый сервис</div><h3>БОС КЛИНИНГ</h3><p data-i18n="descBoscleaning">Сайт клининговой компании для частных и коммерческих клиентов.</p></div><div class="project-links"><a href="projects/bos-cleaning/" target="_blank" rel="noopener noreferrer">Открыть сайт <span>↗</span></a></div></div>
+</article>
+      <div class="work-footnote"><span class="footnote-mark">i</span><p data-i18n="workNote">Некоторые проекты — демонстрационные концепты. Реальные клиенты, показатели и отзывы не заявляются.</p></div>
+    </section>
+
+    <section class="about-section section-shell section-pad" id="about">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span>02 /</span> <span data-i18n="aboutKicker">THE PERSON BEHIND THE WORK</span></div><h2 data-i18n="aboutTitle">Не просто<br><em>код.</em></h2></div><p data-i18n="aboutIntro">Сочетаю визуальное мышление и разработку, чтобы цифровой продукт был цельным — от первого экрана до последнего действия.</p></div>
+      <div class="about-layout">
+        <div class="about-photo reveal"><img src="assets/images/alexey-portrait.jpg" alt="Алексей" loading="lazy"><div class="photo-frame-label">ALEXEY / AVS</div><div class="photo-stamp">A<br>V<br>S</div></div>
+        <div class="about-copy reveal"><div class="about-bigline" data-i18n="aboutStatement">Создаю цифровые решения, в которых форма работает на смысл.</div><p data-i18n="aboutText">Я Алексей. Разрабатываю сайты, интернет-магазины и веб-интерфейсы, а также Telegram-решения и автоматизацию. Для меня важны ясная структура, выразительная визуальная система и понятный пользовательский путь.</p><p data-i18n="aboutText2">Работу начинаю с задачи и контекста, а не с набора эффектов. Показываю промежуточный результат, согласую направление и передаю готовые файлы и проект.</p>
+          <div class="about-facts"><div><span data-i18n="factFocus">Фокус</span><b data-i18n="factFocusValue">Веб · продукты · автоматизация</b></div><div><span data-i18n="factApproach">Подход</span><b data-i18n="factApproachValue">Структура + визуал + функция</b></div><div><span data-i18n="factFormat">Формат</span><b data-i18n="factFormatValue">Проектная работа</b></div><div><span data-i18n="factLanguages">Языки сайта</span><b>RU / UA / EN</b></div></div>
+          <a class="text-link about-link" href="#contact"><span data-i18n="aboutLink">Обсудить задачу</span><span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-section section-shell section-pad" id="services">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span>03 /</span> <span data-i18n="servicesKicker">WHAT I BUILD</span></div><h2 data-i18n="servicesTitle">Направления<br><em>работы.</em></h2></div><p data-i18n="servicesIntro">От небольшого сайта до цифрового продукта с интерфейсом, логикой и интеграциями.</p></div>
+      <div class="service-grid">
+        <article class="service-item reveal"><span class="service-index">01</span><div class="service-icon"><svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="27" rx="3"/><path d="M5 14h38M12 11h.1M17 11h.1M22 11h.1M18 41h12M24 34v7"/></svg></div><h3 data-i18n="service1">Сайты и лендинги</h3><p data-i18n="service1d">Структура, дизайн и адаптивная разработка под задачу бизнеса или продукта.</p></article>
+        <article class="service-item reveal"><span class="service-index">02</span><div class="service-icon"><svg viewBox="0 0 48 48"><path d="M7 8h34v32H7zM7 16h34M14 12h.1M19 12h.1M24 12h.1M14 23h20M14 29h12M14 35h16"/></svg></div><h3 data-i18n="service2">Интернет-магазины</h3><p data-i18n="service2d">Каталог, карточки товаров, корзина, оформление заказа и клиентские сценарии.</p></article>
+        <article class="service-item reveal"><span class="service-index">03</span><div class="service-icon"><svg viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="4"/><path d="M15 13h18M15 20h18M15 27h9M15 35h18"/></svg></div><h3 data-i18n="service3">Веб-приложения</h3><p data-i18n="service3d">Личные кабинеты, панели управления, формы и интерфейсы с логикой.</p></article>
+        <article class="service-item reveal"><span class="service-index">04</span><div class="service-icon"><svg viewBox="0 0 48 48"><path d="M24 5c-10 0-18 7-18 16 0 8 7 14 15 14h3c3 0 4 2 4 4 0 2 2 4 5 4 7 0 10-8 10-16C43 15 35 5 24 5Z"/><path d="M15 20h.1M23 15h.1M32 20h.1M18 28h.1"/></svg></div><h3 data-i18n="service4">Telegram-боты и Mini Apps</h3><p data-i18n="service4d">Боты, мини-приложения и удобные сценарии взаимодействия внутри Telegram.</p></article>
+        <article class="service-item reveal"><span class="service-index">05</span><div class="service-icon"><svg viewBox="0 0 48 48"><path d="M7 39 18 8l7 18 6-12 10 25M12 29h24"/></svg></div><h3 data-i18n="service5">UI/UX и прототипы</h3><p data-i18n="service5d">Архитектура экранов, визуальная система и интерактивные прототипы.</p></article>
+        <article class="service-item reveal"><span class="service-index">06</span><div class="service-icon"><svg viewBox="0 0 48 48"><path d="M24 5 42 15v18L24 43 6 33V15L24 5Z"/><path d="m6 15 18 10 18-10M24 25v18M15 10l18 10M33 10 15 20"/></svg></div><h3 data-i18n="service6">3D, motion и интеграции</h3><p data-i18n="service6d">Интерактивные визуальные элементы, анимация и соединение сервисов.</p></article>
+      </div>
+    </section>
+
+    <section class="process-section section-shell section-pad" id="process">
+      <div class="section-heading reveal"><div><div class="eyebrow"><span>04 /</span> <span data-i18n="processKicker">HOW IT WORKS</span></div><h2 data-i18n="processTitle">От задачи<br><em>к запуску.</em></h2></div><p data-i18n="processIntro">Понятные этапы, промежуточные показы и согласованный результат без сюрпризов в конце.</p></div>
+      <div class="process-layout"><div class="process-visual reveal"><iframe class="avs-orb-frame" src="assets/avs-orb/index.html" title="Original interactive AVS 3D orb" loading="lazy"></iframe><div class="process-visual-caption">FROM IDEA<br>TO INTERFACE</div></div><div class="process-list">
+        <article class="process-step reveal"><span>01</span><div><h3 data-i18n="step1">Задача</h3><p data-i18n="step1d">Обсуждаем цель, аудиторию, содержание и желаемый результат. Фиксируем объём работ.</p></div><b>↗</b></article>
+        <article class="process-step reveal"><span>02</span><div><h3 data-i18n="step2">Концепция</h3><p data-i18n="step2d">Собираю структуру и визуальное направление, согласуем ключевые решения.</p></div><b>↗</b></article>
+        <article class="process-step reveal"><span>03</span><div><h3 data-i18n="step3">Разработка</h3><p data-i18n="step3d">Собираю интерфейс и функциональность. Показываю промежуточные версии для обратной связи.</p></div><b>↗</b></article>
+        <article class="process-step reveal"><span>04</span><div><h3 data-i18n="step4">Сдача</h3><p data-i18n="step4d">Проверяю адаптивность, передаю готовый результат, исходники и инструкции.</p></div><b>↗</b></article>
+      </div></div>
+    </section>
+
+    <section class="contact-section section-shell section-pad" id="contact">
+      <div class="contact-top reveal"><div class="eyebrow"><span>05 /</span> <span data-i18n="contactKicker">LET'S TALK</span></div><h2 data-i18n="contactTitle">Есть задача?<br><em>Давай обсудим.</em></h2><p data-i18n="contactIntro">Расскажи в двух словах, что хочешь создать. Я вернусь с уточнениями и следующим шагом.</p></div>
+      <div class="contact-layout"><div class="contact-details reveal"><div class="contact-label" data-i18n="contactChannels">КАНАЛЫ СВЯЗИ</div>
+        <a class="contact-link" href="https://t.me/pregabolin" target="_blank" rel="noopener"><span class="social-icon"><svg viewBox="0 0 24 24"><path d="M21.7 4.4 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.5 1 12c-1.1-.3-1.1-1 .2-1.5L20.1 3.2c.9-.3 1.8.2 1.6 1.2Z"/></svg></span><span><small>TELEGRAM</small>@pregabolin</span><b>↗</b></a>
+        <a class="contact-link" href="https://www.instagram.com/alex_visibility_studio/" target="_blank" rel="noopener"><span class="social-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span><small>INSTAGRAM / STUDIO</small>alex_visibility_studio</span><b>↗</b></a>
+        <a class="contact-link" href="https://www.instagram.com/fentaxis/" target="_blank" rel="noopener"><span class="social-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><span><small>INSTAGRAM / PERSONAL</small>fentaxis</span><b>↗</b></a>
+        <a class="contact-link" href="https://freelancehunt.com/freelancer/Fentaxis.html" target="_blank" rel="noopener"><span class="social-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM8 7V4h8v3M4 11h16M9 11v2h6v-2"/></svg></span><span><small>FREELANCEHUNT</small>Fentaxis</span><b>↗</b></a>
+        <button class="contact-link copy-contact" id="copyWhatsapp" type="button"><span class="social-icon"><svg viewBox="0 0 24 24"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.4 2.5 2.3 4.4 4.8 4.8l1-1 1.7.8-.3 1.7c-.1.5-.6.8-1.1.8-4.3-.4-7.5-3.6-7.9-7.9-.1-.5.3-1 .8-1.1l1.7-.3.8 1.7-1.5.5Z"/></svg></span><span><small>WHATSAPP / COPY CONTACT</small>@AlexVisibillityStudio</span><b>⧉</b></button>
+        <p class="contact-note" data-i18n="contactNote">WhatsApp указан как username. Скопируй его и найди контакт в приложении.</p>
+      </div>
+      <form class="brief-form reveal" id="briefForm">
+        <div class="form-heading"><span data-i18n="formTitle">КОРОТКИЙ БРИФ</span><span>01 — 04</span></div>
+        <label><span data-i18n="formName">Как к тебе обращаться?</span><input name="name" autocomplete="name" required placeholder="Имя" data-i18n-placeholder="placeholderName"></label>
+        <label><span data-i18n="formContact">Как с тобой связаться?</span><input name="contact" autocomplete="email" required placeholder="Telegram / телефон / email" data-i18n-placeholder="placeholderContact"></label>
+        <label><span data-i18n="formType">Что нужно сделать?</span><select name="type" required><option value="" data-i18n="formChoose">Выбери направление</option><option value="Сайт / лендинг" data-i18n="optionSite">Сайт / лендинг</option><option value="Интернет-магазин" data-i18n="optionStore">Интернет-магазин</option><option value="Веб-приложение" data-i18n="optionWebapp">Веб-приложение</option><option value="Telegram-бот / Mini App" data-i18n="optionTelegram">Telegram-бот / Mini App</option><option value="UI/UX / 3D / motion" data-i18n="optionUI">UI/UX / 3D / motion</option><option value="Другое" data-i18n="optionOther">Другое</option></select></label>
+        <label><span data-i18n="formBrief">Коротко о задаче</span><textarea name="brief" rows="3" placeholder="Что хочешь получить в итоге?" data-i18n-placeholder="placeholderBrief"></textarea></label>
+        <label><span data-i18n="formChannel">Куда удобнее перейти после отправки?</span><select name="channel"><option value="telegram">Telegram</option><option value="instagram">Instagram</option><option value="freelancehunt">Freelancehunt</option><option value="whatsapp">WhatsApp</option></select></label>
+        <button class="button button-light form-submit" type="submit"><span data-i18n="formSend">Сформировать бриф</span><b>↗</b></button>
+        <p class="form-status" id="formStatus" aria-live="polite" data-i18n="formPrivacy">Форма не отправляет данные на сервер. Она подготовит текст, который можно скопировать и отправить самостоятельно.</p>
+      </form></div>
+    </section>
+  </main>
+  <footer class="site-footer section-shell"><a class="footer-brand" href="#top">AVS<span> / ALEX VISIBILITY STUDIO</span></a><span data-i18n="footerLine">Показываю результат, а не обещания.</span><a href="#top" class="to-top" data-i18n="toTop">Наверх ↑</a><small>© <span id="year"></span> ALEX VISIBILITY STUDIO</small></footer>
+
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true"><section class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseTitle"><button class="modal-close" data-close="case" aria-label="Закрыть">×</button><div class="case-modal-content" id="caseContent"></div></section></div>
+  <div class="modal-backdrop demo-backdrop" id="demoModal" aria-hidden="true"><section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div class="demo-toolbar"><div><span class="demo-live-dot"></span><strong id="demoTitle">Project demo</strong></div><div class="device-controls"><button data-device="desktop" class="active">Desktop</button><button data-device="tablet">Tablet</button><button data-device="mobile">Mobile</button></div><div class="demo-actions"><button id="demoFullscreen" title="Fullscreen">⛶</button><a id="demoNewTab" target="_blank" rel="noopener" title="Open in new tab">↗</a><button data-close="demo" aria-label="Закрыть">×</button></div></div><div class="demo-stage"><div class="demo-device" id="demoDevice"><iframe id="demoFrame" title="Демонстрация проекта" loading="lazy" allow="fullscreen"></iframe></div></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js" defer></script>
+</body></html>
