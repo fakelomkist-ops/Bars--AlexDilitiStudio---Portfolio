@@ -21,10 +21,34 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: Extract complete portfolio archive
+        run: |
+          test -f AVS-Portfolio-Final-Business-WhatsApp.zip
+          mkdir -p site
+          unzip -q AVS-Portfolio-Final-Business-WhatsApp.zip -d site
+          test -f site/Alex-Visibility-Studio/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("site/Alex-Visibility-Studio/assets/js/app.js")
+          s = p.read_text(encoding="utf-8")
+          old_copy = "$('#copyWhatsapp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('@AlexVisibillityStudio');toast(t('copied'))}catch{toast(t('copyFail'))}});"
+          new_copy = "$('#copyWhatsapp').addEventListener('click',()=>{window.open('https://wa.me/message/6L4G2VVRPZTAA1','_blank','noopener,noreferrer')});"
+          if old_copy in s:
+              s = s.replace(old_copy, new_copy)
+          old_urls = "const urls={telegram:'https://t.me/pregabolin',instagram:'https://www.instagram.com/alex_visibility_studio/',freelancehunt:'https://freelancehunt.com/freelancer/Fentaxis.html',whatsapp:''};if(channel!=='whatsapp')window.open(urls[channel],'_blank','noopener');"
+          new_urls = "const urls={telegram:'https://t.me/pregabolin',instagram:'https://www.instagram.com/alex_visibility_studio/',freelancehunt:'https://freelancehunt.com/freelancer/Fentaxis.html',whatsapp:'https://wa.me/message/6L4G2VVRPZTAA1'};window.open(urls[channel],'_blank','noopener,noreferrer');"
+          if old_urls in s:
+              s = s.replace(old_urls, new_urls)
+          if "https://wa.me/message/6L4G2VVRPZTAA1" not in s:
+              raise SystemExit("Business WhatsApp URL was not installed")
+          if "380666139757" in s:
+              raise SystemExit("Unexpected personal number in contact script")
+          p.write_text(s, encoding="utf-8")
+          PY
+      - name: Upload full website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site/Alex-Visibility-Studio
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
