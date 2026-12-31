@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVS 3D</title>
+
+<!-- ДЕМО-СТИЛЬ: на сайт не переносить -->
+<style>body{margin:0;background:#0a0c10;padding:20px}.demo{max-width:100%;margin:0}</style>
+
+<!-- CSS: переносить -->
+<style>
+.avs-orb{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;background:#0a0c10;border:1px solid #ffffff1f;box-sizing:border-box}
+.avs-orb canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.avs-orb__caption{position:absolute;left:6%;bottom:4.5%;margin:0;color:#8b929e;font:12px/1.9 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;pointer-events:none}
+.avs-orb__fallback{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6e0;font:700 56px sans-serif}
+</style>
+
+<!-- JS, часть 1 (import map): переносить -->
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div class="demo">
+
+<!-- HTML: переносить -->
+<div class="avs-orb" id="avsOrb" role="img" aria-label="AVS — Alex Visibility Studio">
+  <p class="avs-orb__caption">FROM IDEA<br>TO INTERFACE</p>
+</div>
+
+</div>
+
+<!-- JS, часть 2: переносить -->
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const box = document.getElementById('avsOrb');
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const PI = Math.PI;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({powerPreference:'high-performance'}); }
+catch (e) { box.insertAdjacentHTML('afterbegin','<div class="avs-orb__fallback">AVS</div>'); throw e; }
+const dpr = Math.min(devicePixelRatio, 2);
+renderer.setPixelRatio(dpr);
+box.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a0c10');
+const camera = new THREE.PerspectiveCamera(32, .75, .1, 80);
+
+/* ---------- отражения: виртуальная фотостудия ---------- */
+const studio = new THREE.Scene();
+studio.background = new THREE.Color('#10141b');
+function softbox(w,h,pos,color,power){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(power),side:THREE.DoubleSide}));
+  m.position.copy(pos); m.lookAt(0,0,0); studio.add(m);
+}
+softbox(6,3,V(-4,5,3),'#dfe9ff',4);
+softbox(1,7,V(6,1,1),'#a9c6ff',3);
+softbox(1,7,V(-6,0,-2),'#8fa8d0',2);
+softbox(8,.6,V(0,1,-6),'#ffffff',3);
+softbox(5,2,V(1,0,8),'#38445a',1);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio,.03).texture;
+
+const key = new THREE.DirectionalLight('#e4edff',1.8); key.position.set(-3,4,5);
+const rim = new THREE.DirectionalLight('#8fb2ff',2.2); rim.position.set(4,1,-3);
+scene.add(key, rim);
+
+/* ---------- материалы ---------- */
+const std = o => new THREE.MeshStandardMaterial(o);
+const metal = std({color:'#8d96a4',metalness:1,roughness:.32});
+const dark = std({color:'#171b22',metalness:.8,roughness:.45,side:THREE.DoubleSide});
+const lens = new THREE.MeshPhysicalMaterial({color:'#05080e',metalness:.3,roughness:.04,clearcoat:1,envMapIntensity:1.6});
+const glow = new THREE.MeshBasicMaterial({color:new THREE.Color('#bcd6ff').multiplyScalar(1.7)});
+const lineMat = (opacity,color='#cfe0ff') => new THREE.LineBasicMaterial({color,transparent:true,opacity});
+const mesh = (g,m,parent,z=0) => { const o = new THREE.Mesh(g,m); o.position.z = z; parent.add(o); return o; };
+const torus = (r,t,m,p,z) => mesh(new THREE.TorusGeometry(r,t,12,96),m,p,z);
+
+function canvasTex(w,h,draw){
+  const c = document.createElement('canvas'); c.width=w; c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+/* ---------- сфера ---------- */
+const root = new THREE.Group(); scene.add(root);
+const core = new THREE.Group(); root.add(core);
+const R = 1.35;
+let seed = 7;
+const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+
+const skin = canvasTex(2048,1024,(g,w,h)=>{
+  g.fillStyle='#424852'; g.fillRect(0,0,w,h);
+  for(let i=0;i<9000;i++){ g.fillStyle=rnd()>.5?'#ffffff08':'#00000012'; g.fillRect(rnd()*w,rnd()*h,3,3); }
+  g.strokeStyle='#aab6c84d'; g.lineWidth=1.5; g.beginPath();
+  for(let x=0;x<=w;x+=w/32){ g.moveTo(x,0); g.lineTo(x,h); }
+  for(let y=0;y<=h;y+=h/16){ g.moveTo(0,y); g.lineTo(w,y); }
+  g.stroke();
+  const seam = (x1,y1,x2,y2) => {
+    g.lineWidth=7; g.strokeStyle='#090b0f'; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+    g.lineWidth=1.5; g.strokeStyle='#8a94a6'; g.beginPath(); g.moveTo(x1,y1+5); g.lineTo(x2,y2+5); g.stroke();
+  };
+  [250,512,770].forEach(y=>seam(0,y,w,y));
+  for(let i=0;i<8;i++){ const x=i*w/8+40; seam(x,250,x+70,512); seam(x+70,512,x,770); }
+});
+const dots = canvasTex(2048,1024,(g,w,h)=>{
+  g.fillStyle='#000'; g.fillRect(0,0,w,h); g.fillStyle='#cfe2ff';
+  for(let i=0;i<150;i++){
+    g.beginPath(); g.arc(Math.round(rnd()*32)*w/32, (2+Math.round(rnd()*12))*h/16, 3.5, 0, 2*PI); g.fill();
+  }
+});
+
+const dirs = [[-.74,.56,.38],[.74,.56,.38],[-.74,-.56,.38],[.74,-.56,.38]].map(a=>V(...a).normalize());
+const shell = std({map:skin,emissive:'#ffffff',emissiveMap:dots,emissiveIntensity:1.6,metalness:.75,roughness:.5});
+const holeR = .43;
+shell.onBeforeCompile = s => {
+  s.uniforms.holes = {value:dirs};
+  s.vertexShader = 'varying vec3 vDir;\n' + s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvDir=normalize(position);');
+  s.fragmentShader = 'varying vec3 vDir;\nuniform vec3 holes[4];\n' + s.fragmentShader.replace('void main() {',
+    `void main() {\nfor(int i=0;i<4;i++){ if(dot(normalize(vDir),holes[i])>${Math.cos(Math.asin(holeR/R)).toFixed(5)}) discard; }`);
+};
+mesh(new THREE.SphereGeometry(R,128,96), shell, core);
+
+/* ---------- объективы ---------- */
+for (const d of dirs) {
+  const g = new THREE.Group();
+  g.position.copy(d).multiplyScalar(Math.sqrt(R*R-holeR*holeR));
+  g.quaternion.setFromUnitVectors(V(0,0,1), d);
+  core.add(g);
+  mesh(new THREE.CylinderGeometry(holeR,.36,.3,64,1,true).rotateX(PI/2), dark, g, -.15);
+  mesh(new THREE.CircleGeometry(.36,48), dark, g, -.3);
+  torus(.45,.06,metal,g,.035);
+  torus(.52,.012,dark,g,.02);
+  torus(.375,.012,glow,g,.015);
+  torus(.31,.028,metal,g,-.05);
+  torus(.23,.01,glow,g,-.09);
+  torus(.15,.018,metal,g,-.11);
+  const cap = new THREE.SphereGeometry(.5,48,16,0,2*PI,0,Math.asin(.6)).rotateX(PI/2);
+  mesh(cap, lens, g, -.64);
+}
+
+/* ---------- буквы AVS (геометрия из кода) ---------- */
+const poly = pts => new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));
+const A = poly([[0,0],[.31,1],[.53,1],[.84,0],[.63,0],[.57,.21],[.27,.21],[.21,0]]);
+A.holes.push(poly([[.32,.38],[.52,.38],[.42,.72]]));
+const Vee = poly([[0,1],[.21,1],[.42,.27],[.63,1],[.84,1],[.53,0],[.31,0]]);
+const path = new THREE.Path().moveTo(.63,.72)
+  .bezierCurveTo(.6,.86,.5,.905,.36,.905).bezierCurveTo(.2,.905,.105,.83,.105,.71)
+  .bezierCurveTo(.105,.57,.23,.545,.37,.51).bezierCurveTo(.53,.47,.625,.43,.625,.29)
+  .bezierCurveTo(.625,.16,.52,.095,.36,.095).bezierCurveTo(.21,.095,.11,.15,.09,.28);
+const pts = path.getPoints(16), left = [], right = [];
+pts.forEach((p,i)=>{
+  const t = pts[Math.min(i+1,pts.length-1)].clone().sub(pts[Math.max(i-1,0)]).normalize();
+  const n = new THREE.Vector2(-t.y,t.x).multiplyScalar(.095);
+  left.push(p.clone().add(n)); right.push(p.clone().sub(n));
+});
+const S = new THREE.Shape([...left, ...right.reverse()]);
+
+const label = new THREE.Group(); root.add(label);
+const silver = std({color:'#e3e9f2',metalness:.9,roughness:.27,emissive:'#3a414d'});
+const word = new THREE.Group();
+[[A,0],[Vee,.74],[S,1.52]].forEach(([shape,x])=>{
+  const geo = new THREE.ExtrudeGeometry(shape,{depth:.14,bevelThickness:.035,bevelSize:.016,bevelSegments:3});
+  mesh(geo, silver, word).position.x = x - 1.12;
+});
+word.scale.setScalar(.6); word.position.set(0,-.08,1.42); label.add(word);
+
+const sub = canvasTex(1024,256,(g,w)=>{
+  g.font='600 82px Manrope, -apple-system, Arial, sans-serif';
+  g.textAlign='center'; g.fillStyle='#dbe2ec'; g.shadowColor='#000'; g.shadowBlur=14;
+  g.fillText('ALEX VISIBILITY',w/2,100,w-30); g.fillText('STUDIO',w/2,210,w-30);
+});
+mesh(new THREE.PlaneGeometry(1.7,.425), new THREE.MeshBasicMaterial({map:sub,transparent:true,depthWrite:false}), label, 1.52)
+  .position.y = -.37;
+
+/* ---------- орбиты и ленты: передняя часть проходит ниже надписи ---------- */
+const spinners = [];
+function tilted(tx,tz,speed){
+  const tilt = new THREE.Group(), spin = new THREE.Group();
+  tilt.rotation.set(tx,0,tz); tilt.add(spin); root.add(tilt);
+  spinners.push([spin,speed]); return spin;
+}
+[[2.02,.45,-.05,.12],[2.25,.48,.07,-.08]].forEach(([r,tx,tz,v])=>{
+  const s = tilted(tx,tz,v);
+  torus(r,.008,glow,s).rotation.x = PI/2;
+  for(let i=0;i<3;i++) mesh(new THREE.SphereGeometry(.027,12,8),glow,s).position.set(Math.cos(i*2.1)*r,0,Math.sin(i*2.1)*r);
+});
+const net = canvasTex(512,64,(g,w,h)=>{
+  g.fillStyle='#9fbbe628'; g.fillRect(0,0,w,h); g.strokeStyle='#d5e5ffb0'; g.lineWidth=2;
+  for(let x=0;x<=w;x+=16){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,h); g.stroke(); }
+  for(let y=1;y<=h;y+=15.5){ g.beginPath(); g.moveTo(0,y); g.lineTo(w,y); g.stroke(); }
+});
+const ribbonMat = new THREE.MeshBasicMaterial({map:net,transparent:true,opacity:.65,side:THREE.DoubleSide,depthWrite:false});
+[[1.9,.19,0,2.3,.47,-.06,.17],[1.9,.19,3.4,1.8,.47,-.06,.17],[1.7,.11,1.2,2.6,.62,.2,-.23]]
+.forEach(([r,h,start,len,tx,tz,v])=>{
+  mesh(new THREE.CylinderGeometry(r,r,h,64,1,true,start,len), ribbonMat, tilted(tx,tz,v));
+});
+
+/* ---------- стеклянные осколки ---------- */
+const glass = new THREE.MeshPhysicalMaterial({color:'#b7cbe8',metalness:.1,roughness:.03,clearcoat:1,
+  transparent:true,opacity:.2,envMapIntensity:2.8,depthWrite:false});
+const shards = [[-2.3,1.3,.55],[-2.5,.05,.7],[-1.9,-1.35,.4],[2.25,1.35,.45],[2.5,0,.7],[1.95,-1.3,.55]]
+.map(([x,y,h],i)=>{
+  const shape = new THREE.Shape();
+  shape.absarc(0,0,.8,-.34,.34,false); shape.absarc(0,0,.75,.34,-.34,true);
+  const geo = new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,curveSegments:24});
+  geo.translate(-.775,0,-h/2).rotateX(PI/2);
+  const m = mesh(geo,glass,root);
+  m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30), lineMat(.5)));
+  m.position.set(x,y,.2);
+  m.rotation.set((i%3-1)*.25, x<0?PI+.35:-.35, (x<0?1:-1)*(i%3-1)*.4);
+  return {m,y,phase:i*1.4};
+});
+
+/* ---------- кубики и частицы ---------- */
+const cubeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1));
+const cubes = [[-1.8,1.9,.14],[1.9,.85,.17],[-2.1,-.75,.12],[1.4,-1.85,.09],[.5,2.2,.08],[-.9,-2,.07]].map(([x,y,s])=>{
+  const c = new THREE.LineSegments(cubeGeo, lineMat(.55));
+  c.position.set(x,y,0); c.scale.setScalar(s); c.rotation.set(x,y,0); root.add(c); return c;
+});
+const dust = new Float32Array(160*3);
+for(let i=0;i<dust.length;i+=3) dust.set([(rnd()-.5)*7,(rnd()-.4)*6,(rnd()-.5)*4],i);
+const dustGeo = new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(dust,3));
+const particles = new THREE.Points(dustGeo,new THREE.PointsMaterial({color:'#a9c2ea',size:.022,transparent:true,opacity:.6}));
+scene.add(particles);
+
+/* ---------- пол с отражённым светом ---------- */
+const floor = mesh(new THREE.PlaneGeometry(30,30), new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false,
+  uniforms:{c:{value:new THREE.Color('#7891b8')}},
+  vertexShader:`varying vec2 p; void main(){ p=position.xy; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader:`uniform vec3 c; varying vec2 p;
+  void main(){
+    vec2 q=p/.65, g=abs(fract(q-.5)-.5)/fwidth(q);
+    float line=1.-min(min(g.x,g.y),1.);
+    float fade=1.-smoothstep(3.,13.,length(p));
+    float pool=exp(-dot(p,p)*.35);
+    gl_FragColor=vec4(c,(line*(.22+pool*.4)+pool*.13)*fade);
+  }`
+}), scene);
+floor.rotation.x = -PI/2; floor.position.y = -2.25;
+
+/* ---------- свечение и размер ---------- */
+const composer = new EffectComposer(renderer,
+  new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
+composer.setPixelRatio(dpr);
+composer.addPass(new RenderPass(scene,camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256), .55, .45, .82));
+composer.addPass(new OutputPass());
+
+function resize(){
+  const w = box.clientWidth, h = box.clientHeight;
+  if(!w || !h) return;
+  renderer.setSize(w,h,false); composer.setSize(w,h);
+  camera.aspect = w/h;
+  const t = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const dist = Math.max(2.85/(t*camera.aspect), 2.6/t); // всё помещается по ширине и высоте
+  camera.position.set(0, dist*.085, dist);
+  camera.lookAt(0,-.15,0);
+  camera.updateProjectionMatrix();
+  composer.render();
+}
+
+/* ---------- анимация ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const target = new THREE.Vector2(), mouse = new THREE.Vector2();
+let visible = false, running = false, last = 0, t = 0;
+
+addEventListener('pointermove', e=>{
+  const r = box.getBoundingClientRect();
+  target.set(
+    THREE.MathUtils.clamp((e.clientX-r.left-r.width/2)/r.width,-1,1),
+    THREE.MathUtils.clamp((e.clientY-r.top-r.height/2)/r.height,-1,1));
+},{passive:true});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{ if(e.pointerType==='touch') target.set(0,0); },{passive:true}));
+
+function frame(now){
+  const dt = Math.min((now-last)/1000, .05); last = now; t += dt;
+  mouse.lerp(target, 1-Math.exp(-dt*1.8));
+  // поворот сферы: 0.26 рад + реакция 0.08 рад, всего меньше 20°
+  core.rotation.y = Math.sin(t*.22)*.26;
+  core.rotation.x = Math.sin(t*.16)*.05;
+  core.position.y = label.position.y = Math.sin(t*.5)*.045;
+  root.rotation.set(mouse.y*.05, mouse.x*.08, 0);
+  spinners.forEach(([s,v])=>s.rotation.y += v*dt);
+  shards.forEach(s=>s.m.position.y = s.y + Math.sin(t*.45+s.phase)*.09);
+  cubes.forEach(c=>{ c.rotation.x += dt*.15; c.rotation.y += dt*.2; });
+  particles.rotation.y = Math.sin(t*.06)*.2;
+  composer.render();
+}
+function sync(){
+  const should = visible && !document.hidden && !reduce.matches;
+  if(should === running) return;
+  running = should; last = performance.now();
+  renderer.setAnimationLoop(running ? frame : null);
+}
+new ResizeObserver(resize).observe(box);
+new IntersectionObserver(([e])=>{ visible = e.isIntersecting; sync(); },{rootMargin:'50px'}).observe(box);
+document.addEventListener('visibilitychange', sync);
+reduce.addEventListener('change', ()=>{ sync(); composer.render(); });
+document.fonts.ready.then(resize);
+</script>
+</body>
+</html>
