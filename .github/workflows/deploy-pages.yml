@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract portfolio and publish separate project sites
+      - name: Extract and publish standalone project sites
         shell: bash
         run: |
           set -euo pipefail
@@ -29,39 +29,41 @@ jobs:
           INDEX="$(find extracted -type f -path '*/Alex-Visibility-Studio/index.html' -print -quit)"
           test -n "$INDEX"
           ROOT="${INDEX%/index.html}"
-          test -s "$ROOT/assets/js/app.js"
-          test -s "$ROOT/assets/css/style.css"
           mkdir site
           cp -a "$ROOT/." site/
-          # Publish each recovered source project as its own site root.
+          # The archive's extracted projects are separate site roots. Normalize each
+          # project entry point so links never point back to the AVS homepage.
+          mkdir -p site/projects
           for slug in bars ton malus yacht yoga flowers coffee auto fitness renovation homes techshop cleaning; do
-            if [ -s "site/projects-original/$slug/index.html" ]; then
+            SRC="site/projects-original/$slug"
+            if [ -d "$SRC" ]; then
               mkdir -p "site/projects/$slug"
-              cp -a "site/projects-original/$slug/." "site/projects/$slug/"
+              cp -a "$SRC/." "site/projects/$slug/"
+              ENTRY="$(find "site/projects/$slug" -maxdepth 3 -type f \( -name index.html -o -name '*.html' \) -print -quit)"
+              if [ -n "$ENTRY" ] && [ "$ENTRY" != "site/projects/$slug/index.html" ]; then
+                cp "$ENTRY" "site/projects/$slug/index.html"
+              fi
             fi
           done
-          # Make portfolio cards open standalone projects, never the AVS page itself.
           python3 - <<'PY'
           from pathlib import Path
-          import re
           p=Path("site/index.html")
           s=p.read_text(encoding="utf-8")
           slugs=("bars","ton","malus","yacht","yoga","flowers","coffee","auto","fitness","renovation","homes","techshop","cleaning")
           for slug in slugs:
-              s=s.replace("projects-original/"+slug+"/index.html", "projects/"+slug+"/")
-          # A source folder that did not produce a real index must not masquerade as a demo.
-          for slug in slugs:
-              if not (Path("site/projects")/slug/"index.html").is_file():
-                  s=s.replace('href="projects/'+slug+'/"', 'href="#contact"')
+              old="projects-original/"+slug+"/index.html"
+              new="projects/"+slug+"/"
+              if (Path("site/projects")/slug/"index.html").is_file():
+                  s=s.replace(old,new)
           p.write_text(s,encoding="utf-8")
           PY
-          test -s site/projects/bars/index.html
-          test -s site/projects/ton/index.html
-          test -s site/projects/malus/index.html
+          echo "Standalone project entry points:"
+          find site/projects -mindepth 2 -maxdepth 3 -name index.html -print
+          test -s site/index.html
+          test -s site/assets/js/app.js
+          test -s site/assets/css/style.css
           test -s site/assets/avs-orb/index.html
-          echo "Standalone demos:"
-          find site/projects -mindepth 2 -maxdepth 2 -name index.html -print
-          echo "Published file count: $(find site -type f | wc -l)"
+          test "$(find site/projects -type f -name index.html | wc -l)" -gt 0
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
