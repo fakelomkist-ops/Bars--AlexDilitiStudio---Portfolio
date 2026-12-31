@@ -1,0 +1,71 @@
+/* ===== Святкове оформлення (Новий рік і Різдво) ===== */
+:root{--fx-snow:#ffffff;--fx-snow-shade:#dfe9f2;--fx-snow-edge:rgba(61,90,112,.22);--fx-wire:#24342a}
+html[data-theme="dark"]{--fx-snow:#eef4f9;--fx-snow-shade:#c9d6e2;--fx-snow-edge:rgba(0,0,0,.45);--fx-wire:#7f9586}
+
+/* гірлянда під шапкою */
+.fx-garland{position:absolute;left:0;right:0;top:100%;height:140px;margin-top:-3px;pointer-events:none;z-index:2;overflow:visible}
+.fx-garland svg{display:block;overflow:visible}
+.fx-halo{animation:fxTwinkle 2.4s ease-in-out infinite}
+.fx-b1 .fx-halo{animation-delay:-.8s}.fx-b2 .fx-halo{animation-delay:-1.6s}
+.fx-bulb{animation:fxBulb 2.4s ease-in-out infinite}
+.fx-b1 .fx-bulb{animation-delay:-.8s}.fx-b2 .fx-bulb{animation-delay:-1.6s}
+@keyframes fxTwinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+@keyframes fxBulb{0%,100%{opacity:.78}50%{opacity:1}}
+.fx-orn{transform-box:view-box;animation:fxSwing 3.8s ease-in-out infinite alternate}
+@keyframes fxSwing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+
+/* коли сторінку прокрутили, іграшки ховаємо, лампочки менші, щоб не закривали контент */
+
+.fx-orn{transition:opacity .3s}
+html.fx-scrolled .fx-orn{opacity:0}
+
+
+/* на внутрішніх сторінках трохи опускаємо контент, щоб лампочки не закривали хлібні крихти */
+html.fx-inner .site-main{margin-top:34px}
+@media (max-width:900px){html.fx-inner .site-main{margin-top:22px}}
+
+/* сніг на картках */
+.fx-cap{position:absolute;left:-2px;right:-2px;height:22px;pointer-events:none;z-index:3;
+  background:var(--fx-cap-img) repeat-x left top/72px 22px;filter:drop-shadow(0 2px 2px var(--fx-snow-edge))}
+.fx-cap--out{top:-11px}
+.fx-cap--in{top:-6px;left:0;right:0}
+.fx-cap::before,.fx-cap::after{content:"";position:absolute;top:7px;width:16px;height:13px;background:var(--fx-snow);border-radius:12px 12px 6px 6px}
+.fx-cap::before{left:-3px}.fx-cap::after{right:-3px}
+.fx-cap--in::before,.fx-cap--in::after{display:none}
+.aerial__panel.fx-rel,.house-card.fx-rel{position:relative}
+
+/* привітання на головній */
+.fx-greet{position:absolute;left:0;top:-58px;display:inline-flex;align-items:center;gap:9px;padding:8px 18px 8px 12px;border-radius:999px;
+  background:rgba(255,255,255,.94);color:#1F3F2A;font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap;
+  box-shadow:0 10px 26px rgba(20,45,30,.22),inset 0 0 0 1px rgba(255,255,255,.9)}
+html[data-theme="dark"] .fx-greet{background:rgba(20,34,27,.92);color:#F3F6F1;box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.fx-greet svg{flex:none}
+
+/* подарунки з мішком */
+.fx-gifts{position:absolute;pointer-events:none;z-index:4;width:190px;height:122px}
+.fx-gifts svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(20,40,30,.25))}
+
+/* Санта визирає */
+.fx-santa{position:fixed;left:2px;bottom:0;width:124px;height:116px;z-index:45;pointer-events:none;overflow:hidden}
+.fx-santa--panel{position:absolute;left:auto;right:34px;bottom:100%;width:176px;height:164px;margin-bottom:-8px;z-index:2}
+.fx-santa__in{position:absolute;inset:0;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,.9,.25,1.15)}
+.fx-santa.is-up .fx-santa__in{transform:translateY(0)}
+.fx-santa svg{width:100%;height:100%;overflow:visible}
+.fx-arm{transform-box:view-box;transform-origin:128px 160px;animation:fxWave .55s ease-in-out infinite alternate}
+@keyframes fxWave{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+.fx-santa.is-frozen .fx-arm{animation:none;transform:rotate(-4deg)}
+
+/* сніг, що падає */
+.fx-snowfall{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:44}
+
+@media (max-width:900px){
+  .fx-santa{left:2px;width:104px;height:97px}
+  .fx-santa--panel{left:auto;right:6px;width:100px;height:93px;margin-bottom:-5px}
+  .fx-gifts{width:132px;height:85px}
+  .fx-greet{font-size:13px;top:-48px;padding:7px 14px 7px 10px}
+  .fx-garland{height:80px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-halo,.fx-bulb,.fx-orn,.fx-arm{animation:none}
+  .fx-santa__in{transition:none}
+}
