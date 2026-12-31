@@ -38,27 +38,23 @@ jobs:
           s = js.read_text(encoding="utf-8")
           url = "https://wa.me/message/6L4G2VVRPZTAA1"
           lines = s.splitlines()
-          found_copy = False
-          found_form = False
+          found_copy = found_form = False
           for i, line in enumerate(lines):
               if "$('#copyWhatsapp').addEventListener" in line:
                   lines[i] = "$('#copyWhatsapp').addEventListener('click',()=>window.open('" + url + "','_blank','noopener,noreferrer'));"
                   found_copy = True
               if "$('#briefForm').addEventListener" in line:
-                  marker = "const channel=new FormData(form).get('channel');"
-                  if marker not in line:
-                      raise SystemExit("Could not locate brief form channel selector")
-                  lines[i] = line.replace(marker, marker + "if(channel==='whatsapp')window.open('" + url + "','_blank','noopener,noreferrer');", 1)
+                  line = re.sub(r"whatsapp\s*:\s*(['\"])[^'\"]*\1", "whatsapp:'" + url + "'", line, count=1)
+                  line = re.sub(r"if\(channel==='whatsapp'\)window\.open\([^;]*\);", "", line)
+                  if "window.open(urls[channel]" not in line or "whatsapp:'" + url + "'" not in line:
+                      raise SystemExit("Could not wire WhatsApp Business into brief form")
+                  lines[i] = line
                   found_form = True
-          if not found_copy:
-              raise SystemExit("WhatsApp contact button handler not found")
-          if not found_form:
-              raise SystemExit("Brief form submit handler not found")
+          if not found_copy or not found_form:
+              raise SystemExit("Required WhatsApp or brief form handler missing")
           s = "\n".join(lines) + "\n"
           if "380666139757" in s:
               raise SystemExit("Unexpected personal phone number in contact script")
-          if s.count(url) < 2:
-              raise SystemExit("Business WhatsApp URL is not wired to both contact entry points")
           js.write_text(s, encoding="utf-8")
           index = root / "index.html"
           html = index.read_text(encoding="utf-8")
@@ -69,10 +65,8 @@ jobs:
           for rel in ["projects/detail-flow/index.html", "projects/latun/index.html", "projects/bos-cleaning/index.html", "projects/terma/index.html", "assets/css/style.css"]:
               if not (root / rel).exists():
                   raise SystemExit("Missing required portfolio file: " + rel)
-          print("Prepared complete portfolio; direct business WhatsApp enabled.")
+          print("Prepared full portfolio with direct WhatsApp Business chat.")
           PY
-          test -s "$ROOT/index.html"
-          test -s "$ROOT/assets/js/app.js"
       - name: Upload complete website
         uses: actions/upload-pages-artifact@v3
         with:
