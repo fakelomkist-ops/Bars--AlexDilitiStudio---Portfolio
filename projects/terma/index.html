@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="uk"><head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23101113%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TERMA · Термопляшка зі сталі та дуба</title>
+<meta name="description" content="Демо інтернет-магазину: сторінка товару з вибором кольору й об'єму, кошиком і оформленням замовлення.">
+<link rel="preload" as="image" href="images/sage.jpg">
+<style>
+@font-face{font-family:Manrope;src:local("Manrope")}
+:root{--bg:#f4f2ee;--paper:#fff;--ink:#16181a;--mut:#6b6f72;--line:#e3e0da;--acc:#3f5b48;--acc2:#e9efe9;--warn:#b4442f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#d9dcd6;font-size:13px;text-align:center;padding:7px 12px}
+.demo a{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(244,242,238,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:.32em;font-size:17px;text-decoration:none}
+.cartbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;height:40px;padding:0 14px;cursor:pointer;font-weight:600;font-size:14px}
+.cartbtn b{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;padding:32px 20px 56px}
+.gal{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-self:start;position:sticky;top:80px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{padding:0;border:1.5px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper);aspect-ratio:4/5}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.main{border-radius:20px;overflow:hidden;background:#dfe2dc;aspect-ratio:4/5;position:relative}
+.main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.badge{position:absolute;left:16px;top:16px;background:var(--paper);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.info h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.02em}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.price{display:flex;align-items:baseline;gap:12px;margin:16px 0 22px}
+.price b{font-size:30px;letter-spacing:-.02em}
+.price s{color:var(--mut)}
+.lab{font-weight:600;font-size:14px;margin:20px 0 10px;display:flex;justify-content:space-between}
+.lab span{color:var(--mut);font-weight:500}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--bg);outline:1.5px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink)}
+.vol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vol button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center;line-height:1.3}
+.vol button small{display:block;color:var(--mut);font-size:12.5px}
+.vol button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.buy{display:flex;gap:10px;margin-top:24px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.qty button{width:44px;height:52px;border:0;background:none;cursor:pointer;font-size:20px}
+.qty output{width:28px;text-align:center;font-weight:600}
+.add{flex:1;height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;cursor:pointer;transition:transform .15s}
+.add:active{transform:scale(.98)}
+.perks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:14.5px}
+.perks li{display:flex;gap:10px;align-items:center}
+.perks i{width:28px;height:28px;border-radius:8px;background:var(--acc2);display:grid;place-items:center;font-style:normal;color:var(--acc);flex:none}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p,details table{color:var(--mut);font-size:14.5px;margin:10px 0 0}
+details td{padding:3px 14px 3px 0}
+.acc{margin-top:28px}
+.band{background:var(--paper);padding:64px 0}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feat div{background:var(--bg);border-radius:18px;padding:24px}
+.feat b{font-size:34px;letter-spacing:-.03em;display:block}
+.feat p{margin:6px 0 0;color:var(--mut)}
+.macro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding:64px 20px}
+.macro img{border-radius:20px}
+.macro h2,.band h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em;margin:0 0 14px;line-height:1.15}
+.macro p{color:var(--mut)}
+footer{padding:28px 20px 100px;color:var(--mut);font-size:13px;text-align:center}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,12,12,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:18px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:18px}
+.ship{padding:14px 20px;font-size:14px;border-bottom:1px solid var(--line)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.lines{flex:1;overflow:auto;padding:8px 20px}
+.ln{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.ln img{border-radius:10px;aspect-ratio:4/5;object-fit:cover}
+.ln small{color:var(--mut);display:block}
+.ln .q{display:flex;align-items:center;gap:4px;margin-top:6px}
+.ln .q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer}
+.empty{color:var(--mut);text-align:center;padding:48px 0}
+.df{padding:16px 20px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.promo{display:flex;gap:8px}
+.promo input,.form input{flex:1;height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.promo button{height:46px;border-radius:12px;border:1.5px solid var(--ink);background:none;padding:0 14px;cursor:pointer;font-weight:600}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:14.5px}
+.sum .t{font-weight:800;font-size:18px;margin-top:4px}
+.msg{font-size:13px;min-height:18px}
+.msg.err{color:var(--warn)}.msg.ok{color:var(--acc)}
+.form{display:grid;gap:10px;padding:16px 20px;overflow:auto;flex:1}
+.form label{font-size:13px;font-weight:600;display:grid;gap:6px}
+.form input{width:100%}
+.form input[aria-invalid=true]{border-color:var(--warn)}
+.done{padding:40px 24px;text-align:center}
+.done b{font-size:44px;display:block}
+.mbar{display:none}
+@media(max-width:860px){
+ .pdp{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:16px}
+ .gal{position:static;grid-template-columns:minmax(0,1fr)}
+ .thumbs{flex-direction:row;order:2}.thumbs button{width:64px}
+ .feat{grid-template-columns:minmax(0,1fr)}
+ .macro{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;transform:translateY(110%);transition:transform .25s}
+ .mbar.on{transform:none}
+ .mbar div{flex:1;font-size:13px;color:var(--mut);line-height:1.3}.mbar div b{color:var(--ink);font-size:17px;display:block}
+ .mbar .add{height:48px;flex:0 0 auto;padding:0 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>.portfolio-demo-note{position:sticky;top:0;z-index:9999;background:#111;color:#e6e8eb;border-bottom:1px solid #777;padding:10px 16px;text-align:center;font:12px/1.4 system-ui;letter-spacing:.04em}</style></head>
+<body><div class="portfolio-demo-note">ДЕМО-КОНЦЕПТ · бренд вымышленный, оплата и реальные заказы не выполняются</div>
+<div class="demo">Демо-магазин для портфоліо: бренд вигаданий, оплата не списується. <a href="../../index.html">← до портфоліо</a></div>
+<header><div class="wrap"><a class="logo" href="#">TERMA</a><button class="cartbtn" id="cartOpen" aria-label="Відкрити кошик">Кошик <b id="cnt">0</b></button></div></header>
+
+<main>
+<section class="wrap pdp">
+  <div class="gal">
+    <div class="thumbs" id="thumbs"><button type="button" data-i="0" aria-current="true" aria-label="Шавлія"><img src="images/sage.jpg" alt="" loading="lazy"></button><button type="button" data-i="1" aria-current="false" aria-label="Кришка крупним планом"><img src="images/macro.jpg" alt="" loading="lazy"></button><button type="button" data-i="2" aria-current="false" aria-label="Усі кольори"><img src="images/lineup.jpg" alt="" loading="lazy"></button></div>
+    <div class="main"><img id="mainImg" src="images/sage.jpg" alt="Термопляшка TERMA, колір шавлія" width="1200" height="1500" fetchpriority="high"><span class="badge">Тримає тепло 12 год</span></div>
+  </div>
+  <div class="info">
+    <div class="kicker">Термопляшка · сталь 18/8</div>
+    <h1>TERMA <span id="tVol">750 мл</span></h1>
+    <p style="color:var(--mut);margin:0">Подвійні стінки з вакуумом, порошкове покриття, що не ковзає в руці, і кришка з масиву дуба.</p>
+    <div class="price"><b id="price">1 090 ₴</b><s id="old" hidden=""></s></div>
+    <div class="lab">Колір <span id="cName">Шавлія</span></div>
+    <div class="sw" id="sw"><button type="button" data-c="sage" style="background:#6c8571" aria-label="Шавлія" aria-pressed="true"></button><button type="button" data-c="graphite" style="background:#2a2c2f" aria-label="Графіт" aria-pressed="false"></button><button type="button" data-c="sand" style="background:#c8aa86" aria-label="Пісок" aria-pressed="false"></button></div>
+    <div class="lab">Об'єм</div>
+    <div class="vol" id="vol"><button type="button" data-v="500" aria-pressed="false">500 мл<small>890 ₴</small></button><button type="button" data-v="750" aria-pressed="true">750 мл<small>1 090 ₴</small></button><button type="button" data-v="1000" aria-pressed="false">1000 мл<small>1 290 ₴</small></button></div>
+    <div class="buy">
+      <div class="qty"><button type="button" id="qm" aria-label="Менше">−</button><output id="q">1</output><button type="button" id="qp" aria-label="Більше">+</button></div>
+      <button class="add" id="add" type="button">Додати в кошик</button>
+    </div>
+    <ul class="perks">
+      <li><i>✓</i>Безкоштовна доставка Новою поштою від 1 500 ₴</li>
+      <li><i>✓</i>Відправка в день замовлення до 16:00</li>
+      <li><i>✓</i>Обмін і повернення 14 днів</li>
+    </ul>
+    <div class="acc">
+      <details open=""><summary>Характеристики</summary><table><tbody id="spec"><tr><td>Об'єм</td><td>750 мл</td></tr><tr><td>Тепло / холод</td><td>12 / 24 год</td></tr><tr><td>Вага</td><td>360 г</td></tr><tr><td>Матеріал</td><td>сталь 18/8, дуб, силікон</td></tr><tr><td>Покриття</td><td>порошкове, матове</td></tr></tbody></table></details>
+      <details><summary>Догляд</summary><p>Мийте теплою водою з м'яким засобом. Дерев'яну кришку не замочуйте й не мийте в посудомийці; раз на кілька місяців протирайте харчовою олією.</p></details>
+      <details><summary>Доставка й оплата</summary><p>Нова пошта: відділення або поштомат, 1–2 дні. Оплата карткою на сайті, Apple Pay / Google Pay або при отриманні.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Що всередині</h2>
+  <div class="feat">
+    <div><b>12 год</b><p>напій залишається гарячим, 24 год холодним</p></div>
+    <div><b>18/8</b><p>харчова нержавіюча сталь, без присмаку й запаху</p></div>
+    <div><b>0 крапель</b><p>силіконове кільце під кришкою, можна носити в сумці</p></div>
+  </div>
+</div></section>
+
+<section class="wrap macro">
+  <img src="images/macro.jpg" alt="Кришка з дуба і сталеве кільце крупним планом" width="1200" height="1200" loading="lazy">
+  <div><h2>Кришка з масиву дуба</h2><p>Кожна кришка точена окремо, тому малюнок деревини не повторюється. Сталеве кільце захищає край від сколів, а різьба закручується за пів оберта.</p>
+  <h2 style="margin-top:28px">Три кольори</h2><img src="images/lineup.jpg" alt="Три кольори: графіт, шавлія, пісок" width="1200" height="900" loading="lazy" style="margin-top:6px"></div>
+</section>
+</main>
+<footer>TERMA — вигаданий бренд. Демо створене для портфоліо: дизайн, 3D-рендери й код.</footer>
+
+<div class="mbar" id="mbar"><div>TERMA <span id="mVol">750 мл</span><b id="mPrice">1 090 ₴</b></div><button class="add" type="button" id="mAdd">У кошик</button></div>
+
+<div id="shell">
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
+  <div class="dh"><h3 id="dTitle">Кошик</h3><button class="x" id="cartClose" aria-label="Закрити">✕</button></div>
+  <div id="view"></div>
+</aside>
+</div>
+
+<script>
+(()=>{
+const COLORS={sage:{n:"Шавлія",hex:"#6c8571"},graphite:{n:"Графіт",hex:"#2a2c2f"},sand:{n:"Пісок",hex:"#c8aa86"}};
+const VOLS={500:{p:890,h:"8 / 18 год",w:"290 г"},750:{p:1090,h:"12 / 24 год",w:"360 г"},1000:{p:1290,h:"14 / 28 год",w:"430 г"}};
+const FREE=1500,SHIP=80,PROMO={TERMA10:.1};
+const st={color:"sage",vol:750,q:1,cart:[],promo:null};
+try{const s=JSON.parse(localStorage.getItem("terma_cart")||"null");if(Array.isArray(s))st.cart=s}catch(e){}
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("uk-UA").replace(/\u00a0|\s/g," ")+" ₴";
+const save=()=>{try{localStorage.setItem("terma_cart",JSON.stringify(st.cart))}catch(e){}};
+const img=c=>`images/${c}.jpg`;
+
+$("sw").innerHTML=Object.entries(COLORS).map(([k,v])=>`<button type="button" data-c="${k}" style="background:${v.hex}" aria-label="${v.n}" aria-pressed="${k===st.color}"></button>`).join("");
+$("vol").innerHTML=Object.entries(VOLS).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${+k===st.vol}">${k} мл<small>${fmt(v.p)}</small></button>`).join("");
+const shots=c=>[[img(c),COLORS[c].n],["images/macro.jpg","Кришка крупним планом"],["images/lineup.jpg","Усі кольори"]];
+function renderThumbs(){$("thumbs").innerHTML=shots(st.color).map((s,i)=>`<button type="button" data-i="${i}" aria-current="${i===0}" aria-label="${s[1]}"><img src="${s[0]}" alt="" loading="lazy"></button>`).join("")}
+function setMain(src,alt){const m=$("mainImg");m.style.opacity=.3;const n=new Image();n.onload=()=>{m.src=src;m.alt=alt;m.style.opacity=1};n.src=src}
+function render(){
+  const v=VOLS[st.vol];
+  $("tVol").textContent=$("mVol").textContent=st.vol+" мл";
+  $("price").textContent=$("mPrice").textContent=fmt(v.p*st.q);
+  $("cName").textContent=COLORS[st.color].n;$("q").textContent=st.q;
+  $("spec").innerHTML=[["Об'єм",st.vol+" мл"],["Тепло / холод",v.h],["Вага",v.w],["Матеріал","сталь 18/8, дуб, силікон"],["Покриття","порошкове, матове"]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  document.querySelectorAll("#sw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===st.color));
+  document.querySelectorAll("#vol button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===st.vol));
+  $("cnt").textContent=st.cart.reduce((a,l)=>a+l.q,0);
+}
+$("sw").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.color=b.dataset.c;renderThumbs();setMain(img(st.color),"Термопляшка TERMA, колір "+COLORS[st.color].n.toLowerCase());render()};
+$("vol").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.vol=+b.dataset.v;render()};
+$("thumbs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=shots(st.color)[+b.dataset.i];document.querySelectorAll("#thumbs button").forEach(x=>x.setAttribute("aria-current",x===b));setMain(s[0],s[1])};
+$("qm").onclick=()=>{st.q=Math.max(1,st.q-1);render()};$("qp").onclick=()=>{st.q=Math.min(20,st.q+1);render()};
+
+function totals(){const sub=st.cart.reduce((a,l)=>a+VOLS[l.v].p*l.q,0);const d=Math.round(sub*(PROMO[st.promo]||0));const ship=!st.cart.length||sub-d>=FREE?0:SHIP;return{sub,d,ship,t:sub-d+ship}}
+function addToCart(){const f=st.cart.find(l=>l.c===st.color&&l.v===st.vol);if(f)f.q=Math.min(20,f.q+st.q);else st.cart.push({c:st.color,v:st.vol,q:st.q});st.q=1;save();render();open("cart")}
+$("add").onclick=addToCart;$("mAdd").onclick=addToCart;
+
+let lastFocus=null;
+function open(view){lastFocus=document.activeElement;document.body.classList.add("open");$("drawer").setAttribute("aria-hidden","false");show(view);setTimeout(()=>$("cartClose").focus(),50);document.body.style.overflow="hidden"}
+function close(){document.body.classList.remove("open");$("drawer").setAttribute("aria-hidden","true");document.body.style.overflow="";lastFocus&&lastFocus.focus()}
+$("cartOpen").onclick=()=>open("cart");$("cartClose").onclick=close;$("scrim").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("open"))close()});
+
+function show(view){
+  const T=totals(),V=$("view");
+  $("dTitle").textContent=view==="form"?"Оформлення":view==="done"?"Готово":"Кошик";
+  if(view==="cart"){
+    const left=Math.max(0,FREE-(T.sub-T.d));
+    V.innerHTML=`<div class="ship">${left?`До безкоштовної доставки: <b>${fmt(left)}</b>`:"Доставка безкоштовна"}<div class="bar"><i style="width:${Math.min(100,(T.sub-T.d)/FREE*100)}%"></i></div></div>
+    <div class="lines">${st.cart.length?st.cart.map((l,i)=>`<div class="ln"><img src="${img(l.c)}" alt=""><div><b>TERMA ${l.v} мл</b><small>${COLORS[l.c].n}</small><div class="q"><button type="button" data-d="${i}" data-k="-1" aria-label="Менше">−</button><span>${l.q}</span><button type="button" data-d="${i}" data-k="1" aria-label="Більше">+</button></div></div><b>${fmt(VOLS[l.v].p*l.q)}</b></div>`).join(""):`<p class="empty">Кошик порожній</p>`}</div>
+    ${st.cart.length?`<div class="df"><div class="promo"><input id="pc" placeholder="Промокод" aria-label="Промокод" value="${st.promo||""}"><button type="button" id="pa">Застосувати</button></div><div class="msg" id="pm">${st.promo?`<span class="ok">Знижка 10% застосована</span>`:"Спробуйте TERMA10"}</div>
+    <div class="sum"><span>Товари</span><span>${fmt(T.sub)}</span>${T.d?`<span>Знижка</span><span>−${fmt(T.d)}</span>`:""}<span>Доставка</span><span>${T.ship?fmt(T.ship):"0 ₴"}</span><span class="t">Разом</span><span class="t">${fmt(T.t)}</span></div>
+    <button class="add" type="button" id="go">Оформити замовлення</button></div>`:""}`;
+    V.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const l=st.cart[+b.dataset.d];l.q+=+b.dataset.k;if(l.q<1)st.cart.splice(+b.dataset.d,1);if(l.q>20)l.q=20;save();render();show("cart")});
+    const pa=$("pa");if(pa)pa.onclick=()=>{const c=$("pc").value.trim().toUpperCase();if(PROMO[c]){st.promo=c;show("cart")}else{st.promo=null;$("pm").innerHTML='<span class="err">Такого промокоду немає</span>'}};
+    const go=$("go");if(go)go.onclick=()=>show("form");
+  }else if(view==="form"){
+    V.style.display="contents";
+    V.innerHTML=`<form class="form" id="f" novalidate>
+      <label>Ім'я та прізвище<input name="n" autocomplete="name" required></label>
+      <label>Телефон<input name="p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+38 (0__) ___ __ __" required></label>
+      <label>Місто<input name="c" autocomplete="address-level2" required></label>
+      <label>Відділення Нової пошти<input name="b" inputmode="numeric" placeholder="Номер відділення" required></label>
+      <div class="msg err" id="fe" role="alert"></div>
+      <div class="sum"><span class="t">До сплати</span><span class="t">${fmt(T.t)}</span></div>
+      <button class="add" type="submit">Підтвердити замовлення</button>
+      <button type="button" class="x" id="back" style="width:auto;border-radius:12px;padding:0 14px;height:44px">← Назад до кошика</button></form>`;
+    const ph=V.querySelector("[name=p]");
+    ph.addEventListener("input",()=>{let d=ph.value.replace(/\D/g,"");if(d.startsWith("380"))d=d.slice(2);d=d.slice(0,10);let o="+38";if(d.length)o+=" ("+d.slice(0,3);if(d.length>=3)o+=") "+d.slice(3,6);if(d.length>=6)o+=" "+d.slice(6,8);if(d.length>=8)o+=" "+d.slice(8,10);ph.value=o});
+    $("back").onclick=()=>show("cart");
+    $("f").onsubmit=e=>{e.preventDefault();const f=e.target;let bad=[];
+      [["n",v=>v.trim().split(/\s+/).length>=2],["p",v=>/^0\d{9}$/.test(v.replace(/\D/g,"").replace(/^38/,""))],["c",v=>v.trim().length>1],["b",v=>/^\d{1,5}$/.test(v.trim())]].forEach(([k,ok])=>{const i=f[k];const g=ok(i.value);i.setAttribute("aria-invalid",!g);if(!g)bad.push(i)});
+      if(bad.length){$("fe").textContent="Перевірте виділені поля";bad[0].focus();return}
+      const no=Math.floor(10000+Math.random()*89999);st.cart=[];st.promo=null;save();render();show("done:"+no)};
+  }else{
+    V.style.display="";const no=view.split(":")[1];
+    V.innerHTML=`<div class="done"><b>✓</b><h3>Замовлення №${no} прийнято</h3><p style="color:var(--mut)">Це демо: гроші не списуються. У живому магазині тут буде оплата карткою або Apple / Google Pay, а менеджер отримає замовлення в Telegram.</p><button class="add" type="button" id="cl" style="width:100%">Повернутися до товару</button></div>`;
+    $("cl").onclick=close;
+  }
+  if(view==="cart")V.style.display="contents";
+}
+const io=new IntersectionObserver(([e])=>$("mbar").classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0));io.observe($("add"));
+renderThumbs();render();
+})();
+</script>
+
+
+</body></html>
