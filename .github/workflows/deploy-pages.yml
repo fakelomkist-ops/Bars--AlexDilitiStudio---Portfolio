@@ -1,4 +1,4 @@
-name: Deploy portfolio to GitHub Pages
+name: Deploy portfolio and standalone project demos
 on:
   push:
     branches: [main]
@@ -19,32 +19,49 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract and validate portfolio
+      - name: Extract portfolio and publish separate project sites
         shell: bash
         run: |
           set -euo pipefail
-          ARCHIVE="AVS-Portfolio-Rebuilt-FINAL.zip"
-          test -s "$ARCHIVE"
-          unzip -t "$ARCHIVE" >/dev/null
+          unzip -t AVS-Portfolio-Rebuilt-FINAL.zip >/dev/null
           mkdir extracted
-          unzip -q "$ARCHIVE" -d extracted
+          unzip -q AVS-Portfolio-Rebuilt-FINAL.zip -d extracted
           INDEX="$(find extracted -type f -path '*/Alex-Visibility-Studio/index.html' -print -quit)"
-          if [ -z "$INDEX" ]; then
-            INDEX="$(find extracted -maxdepth 4 -type f -name index.html -print -quit)"
-          fi
           test -n "$INDEX"
           ROOT="${INDEX%/index.html}"
-          test -s "$ROOT/index.html"
           test -s "$ROOT/assets/js/app.js"
           test -s "$ROOT/assets/css/style.css"
           mkdir site
           cp -a "$ROOT/." site/
-          echo "Portfolio root: $ROOT"
-          echo "Files: $(find site -type f | wc -l)"
-          echo "Original AVS orb files:"
-          find site -iname '*orb*' -o -iname '*avs*' | head -30
-          echo "Project demos:"
-          find site/projects-original -maxdepth 3 -type f -name '*.html' 2>/dev/null | head -100 || true
+          # Publish each recovered source project as its own site root.
+          for slug in bars ton malus yacht yoga flowers coffee auto fitness renovation homes techshop cleaning; do
+            if [ -s "site/projects-original/$slug/index.html" ]; then
+              mkdir -p "site/projects/$slug"
+              cp -a "site/projects-original/$slug/." "site/projects/$slug/"
+            fi
+          done
+          # Make portfolio cards open standalone projects, never the AVS page itself.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path("site/index.html")
+          s=p.read_text(encoding="utf-8")
+          slugs=("bars","ton","malus","yacht","yoga","flowers","coffee","auto","fitness","renovation","homes","techshop","cleaning")
+          for slug in slugs:
+              s=s.replace("projects-original/"+slug+"/index.html", "projects/"+slug+"/")
+          # A source folder that did not produce a real index must not masquerade as a demo.
+          for slug in slugs:
+              if not (Path("site/projects")/slug/"index.html").is_file():
+                  s=s.replace('href="projects/'+slug+'/"', 'href="#contact"')
+          p.write_text(s,encoding="utf-8")
+          PY
+          test -s site/projects/bars/index.html
+          test -s site/projects/ton/index.html
+          test -s site/projects/malus/index.html
+          test -s site/assets/avs-orb/index.html
+          echo "Standalone demos:"
+          find site/projects -mindepth 2 -maxdepth 2 -name index.html -print
+          echo "Published file count: $(find site -type f | wc -l)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
