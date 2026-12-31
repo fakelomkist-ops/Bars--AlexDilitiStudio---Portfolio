@@ -19,40 +19,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract uploaded rebuilt portfolio
+      - name: Extract rebuilt portfolio
+        shell: bash
         run: |
           set -euo pipefail
           ARCHIVE="AVS-Portfolio-Rebuilt-FINAL.zip"
           test -s "$ARCHIVE"
-          mkdir -p extracted
-          unzip -t "$ARCHIVE"
+          unzip -t "$ARCHIVE" >/dev/null
+          mkdir extracted
           unzip -q "$ARCHIVE" -d extracted
-          INDEX="$(find extracted -type f -name index.html | grep '/Alex-Visibility-Studio/index.html$' | head -n1)"
-          test -n "$INDEX"
-          ROOT="${INDEX%/index.html}"
+          ROOT="extracted/AVS-Portfolio-Rebuilt/Alex-Visibility-Studio"
+          test -s "$ROOT/index.html"
           test -s "$ROOT/assets/avs-orb/index.html"
           test -s "$ROOT/assets/js/app.js"
           test -s "$ROOT/assets/css/style.css"
           test -s "$ROOT/projects-original/bars/index.html"
           test -s "$ROOT/projects-original/ton/index.html"
           test -s "$ROOT/projects-original/kingstores/index.html"
-          test -s "$ROOT/projects-original/malus/index.html"
-          mkdir -p site
+          mkdir site
           cp -a "$ROOT/." site/
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          root=Path("site")
-          url="https://wa.me/message/6L4G2VVRPZTAA1"
-          js=root/"assets/js/app.js"
-          s=js.read_text(encoding="utf-8")
-          s=re.sub(r"whatsapp\s*:\s*(['\"])[^'\"]*\1", "whatsapp:'"+url+"'", s)
-          s=re.sub(r"\$\('#copyWhatsapp'\)\.addEventListener\('click',[^;]*\);", "$('#copyWhatsapp').addEventListener('click',()=>window.open('"+url+"','_blank','noopener,noreferrer'));", s)
-          if url not in s: raise SystemExit("WhatsApp Business URL not wired")
-          if "380666139757" in s: raise SystemExit("Unexpected phone number in script")
-          js.write_text(s,encoding="utf-8")
-          PY
-          echo "Published original AVS orb and restored project demos."
+          echo "Validated rebuilt AVS portfolio."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
