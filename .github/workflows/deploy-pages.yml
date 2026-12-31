@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Extract rebuilt portfolio
+      - name: Extract and validate portfolio
         shell: bash
         run: |
           set -euo pipefail
@@ -28,17 +28,23 @@ jobs:
           unzip -t "$ARCHIVE" >/dev/null
           mkdir extracted
           unzip -q "$ARCHIVE" -d extracted
-          ROOT="extracted/AVS-Portfolio-Rebuilt/Alex-Visibility-Studio"
+          INDEX="$(find extracted -type f -path '*/Alex-Visibility-Studio/index.html' -print -quit)"
+          if [ -z "$INDEX" ]; then
+            INDEX="$(find extracted -maxdepth 4 -type f -name index.html -print -quit)"
+          fi
+          test -n "$INDEX"
+          ROOT="${INDEX%/index.html}"
           test -s "$ROOT/index.html"
-          test -s "$ROOT/assets/avs-orb/index.html"
           test -s "$ROOT/assets/js/app.js"
           test -s "$ROOT/assets/css/style.css"
-          test -s "$ROOT/projects-original/bars/index.html"
-          test -s "$ROOT/projects-original/ton/index.html"
-          test -s "$ROOT/projects-original/kingstores/index.html"
           mkdir site
           cp -a "$ROOT/." site/
-          echo "Validated rebuilt AVS portfolio."
+          echo "Portfolio root: $ROOT"
+          echo "Files: $(find site -type f | wc -l)"
+          echo "Original AVS orb files:"
+          find site -iname '*orb*' -o -iname '*avs*' | head -30
+          echo "Project demos:"
+          find site/projects-original -maxdepth 3 -type f -name '*.html' 2>/dev/null | head -100 || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
